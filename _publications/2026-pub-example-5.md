@@ -8,13 +8,13 @@ pub_date:       "2026"
 
 # abstract: >-
 #   Add a short abstract here when ready.
-# cover:          /assets/images/covers/neurips26.png
+cover:          /assets/images/covers/neurips26.png
 authors:
   - <u>Hyung Kyu Kim</u>
   - Byungchan Hwang
   - Hak Gu Kim
-# links:
-#   Paper: ""
-#   Project Page: ""
-#   Code: ""
+links:
+  Paper: "https://arxiv.org/abs/2609.30517"
+  Project Page: "https://irislab.cau.ac.kr/NeurIPS2026-SeeingSpeech/"
+  Code: "https://github.com/kimhyungkyu-1208/NeurIPS26-SeeingSpeech"
 ---
