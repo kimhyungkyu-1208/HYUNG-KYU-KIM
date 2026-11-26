@@ -1,14 +1,14 @@
 ---
-layout: single
+layout: academic
 permalink: /
 title: false
-author_profile: true
-toc: true
-toc_sticky: true
-toc_label: "Contents"
 ---
 
-<h2 id="about">About Me</h2>
+<section class="intro" id="about" aria-labelledby="about-title">
+{% include academic-profile.html %}
+<div class="intro-copy">
+<p class="eyebrow" id="about-title">About Me</p>
+<h1>{{ site.author.name }}</h1>
 <p>
   I am a Ph.D. student in the Graduate School of Advanced Imaging Science, Multimedia &amp; Film (GSAIM)
   at <a href="https://www.cau.ac.kr/index.do" target="_blank">Chung-Ang University</a>, advised by
@@ -22,42 +22,65 @@ toc_label: "Contents"
   I am now extending this line toward <strong>socially-aware systems</strong> that reason about human interaction
   across modalities.
 </p>
-<p><strong>Research interests:</strong> Multimodal LLM (MLLM) · Cross-modal Learning · Social Artificial Intelligence</p>
+<p class="interests-callout"><strong>Research interests:</strong> Multimodal LLM (MLLM) · Cross-modal Learning · Social Artificial Intelligence</p>
+</div>
+</section>
 
-<h2 id="news">News</h2>
+<section class="section" id="news" aria-labelledby="news-title">
+<div class="section-top"><h2 id="news-title">News</h2></div>
 <ul class="news-list">
   {% assign news_items = site.news | sort: "date" | reverse %}
   {% for item in news_items %}
-  <li><span class="news-date">{{ item.date | date: "%b %Y" }}</span>{{ item.title }}</li>
+  <li><span class="news-date">{{ item.date | date: "%b %Y" }}</span><span class="news-copy">{{ item.title }}</span></li>
   {% endfor %}
 </ul>
+</section>
 
-<h2 id="publications">Publications</h2>
-<p class="section-note">Legend: <sup>*</sup> equal contribution &nbsp;·&nbsp; <sup>&dagger;</sup> co-corresponding authors</p>
+<section class="section" id="publications" aria-labelledby="publications-title">
+<div class="section-top">
+  <h2 id="publications-title">Publications</h2>
+  <p class="section-note">Legend: <sup>*</sup> equal contribution &nbsp;·&nbsp; <sup>&dagger;</sup> co-corresponding authors</p>
+</div>
 {% assign pubs = site.publications | sort: "date" | reverse %}
-<ol class="publication-list" reversed start="{{ pubs | size }}">
+<ol class="paper-list" reversed start="{{ pubs | size }}">
   {% for p in pubs %}
-  <li class="publication-item">
-    <div class="pub-title">{{ p.title }}</div>
-    <div class="pub-authors">{{ p.authors | join: ", " }}</div>
-    <div class="pub-venue">{% if p.pub == "Under Review" %}<span class="pub-status">Under review</span>{% else %}{{ p.pub }} {{ p.pub_date }}{% endif %}{{ p.pub_last }}</div>
-    {% if p.links %}
-    <div class="pub-links">{% for link in p.links %}{% unless forloop.first %}<span class="dot">·</span>{% endunless %}<a href="{{ link[1] }}" target="_blank" rel="noreferrer">{{ link[0] }}</a>{% endfor %}</div>
+  {% assign first_link = p.links | first %}
+  <li class="paper">
+    {% if p.cover %}
+    {% if first_link %}<a class="paper-image" href="{{ first_link[1] }}" target="_blank" rel="noreferrer" aria-label="{{ p.title | strip_html | escape }}">{% else %}<div class="paper-image">{% endif %}
+      <img src="{{ p.cover | relative_url }}" alt="" loading="lazy">
+    {% if first_link %}</a>{% else %}</div>{% endif %}
+    {% else %}
+    <div class="paper-image is-empty" aria-hidden="true"></div>
     {% endif %}
+    <div class="paper-body">
+      <div class="pub-venue"><span class="pub-num">[{{ pubs.size | minus: forloop.index0 }}]</span>{% if p.pub == "Under Review" %}<span class="pub-status">Under review</span>{% else %}<span class="venue">{{ p.pub }} {{ p.pub_date }}</span>{% endif %}{{ p.pub_last }}</div>
+      <h3 class="pub-title">{{ p.title }}</h3>
+      <div class="pub-authors">{{ p.authors | join: ", " }}</div>
+      {% if p.links %}
+      <div class="pub-links">{% for link in p.links %}<a href="{{ link[1] }}" target="_blank" rel="noreferrer">{{ link[0] }}</a>{% endfor %}</div>
+      {% endif %}
+    </div>
   </li>
   {% endfor %}
 </ol>
+</section>
 
-<h2 id="education">Education</h2>
-<ul>
+<section class="section academic-grid" aria-label="Education and honors">
+<div id="education">
+<h2>Education</h2>
+<ul class="detail-list">
   {% for e in site.data.profile.education %}
-  <li><strong>{{ e.name }}</strong> &nbsp;<span class="news-date">{{ e.date }}</span><br>{{ e.position }}</li>
+  <li><span class="detail-year">{{ e.date }}</span><strong>{{ e.name }}</strong><p>{{ e.position }}</p></li>
   {% endfor %}
 </ul>
-
-<h2 id="honors-and-awards">Honors &amp; Awards</h2>
-<ul>
+</div>
+<div id="honors-and-awards">
+<h2>Honors &amp; Awards</h2>
+<ul class="detail-list">
   {% for a in site.data.profile.awards %}
-  <li>{{ a.name }} <span class="news-date">({{ a.date }})</span></li>
+  <li><span class="detail-year">{{ a.date }}</span><strong>{{ a.name }}</strong></li>
   {% endfor %}
 </ul>
+</div>
+</section>

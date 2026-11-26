@@ -1,0 +1,11 @@
+<aside class="profile" aria-label="Profile and contact">
+  <figure class="portrait"><img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" width="488" height="581"></figure>
+  <p class="profile-name">{{ site.author.name }}</p>
+  <p class="profile-bio">{{ site.author.bio }}</p>
+  <p class="profile-detail">{{ site.author.location }}</p>
+  <ul class="profile-links">
+    {% for link in site.author.links %}
+    <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>
